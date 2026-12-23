@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMesh – Observe. Question. Connect. Innovate.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand-box">
+          <div class="brand-logo" aria-hidden="true">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div>
+            <div class="brand-title">MindMesh</div>
+            <div class="brand-subtitle">Observe · Question · Connect · Innovate</div>
+          </div>
+        </div>
+
+        <nav class="nav-menu" id="sidebarNav">
+          <button class="nav-btn nav-cta" data-action="new-session" id="sidebarNewSessionBtn">
+            <i data-lucide="plus-circle"></i>
+            <span>New Session</span>
+          </button>
+
+          <button class="nav-btn active" data-view="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="nav-btn" data-view="discoveries">
+            <i data-lucide="book-open"></i>
+            <span>My Discoveries</span>
+            <span class="nav-badge" id="badgeDiscoveries">0</span>
+          </button>
+
+          <button class="nav-btn" data-view="favorites">
+            <i data-lucide="heart"></i>
+            <span>Favorites</span>
+            <span class="nav-badge" id="badgeFavorites">0</span>
+          </button>
+
+          <button class="nav-btn" data-view="explore">
+            <i data-lucide="compass"></i>
+            <span>Explore</span>
+          </button>
+
+          <button class="nav-btn" data-view="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-card" id="sidebarAiStatus">
+          <div class="ai-status-row">
+            <span class="status-dot demo" id="sidebarStatusDot"></span>
+            <span id="sidebarStatusTitle">Checking AI Proxy...</span>
+          </div>
+          <div class="ai-status-sub" id="sidebarStatusSub">
+            Local Storage active · Modular AI layer
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-context">
+            <span class="topbar-title" id="topbarTitle">Creative Studio Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="mode-pill demo" id="topbarAiPill" title="Inspect AI connection & settings">
+            <span class="status-dot demo" id="topbarStatusDot"></span>
+            <span id="topbarStatusText">Demo Mode</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="topbarNewSessionBtn">
+            <i data-lucide="plus"></i>
+            <span>Start New Session</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-container" id="viewRoot" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/demo-ai.js"></script>
+  <script src="js/ollama-ai.js"></script>
+  <script src="js/ai-service.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/discoveries.js"></script>
+  <script src="js/explore.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
